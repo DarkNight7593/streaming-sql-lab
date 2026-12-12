@@ -1,0 +1,45 @@
+name: PostgreSQL checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: streaming_demo
+          POSTGRES_USER: streaming_demo
+          POSTGRES_PASSWORD: ci_only_password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U streaming_demo -d streaming_demo"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: streaming_demo
+      PGDATABASE: streaming_demo
+      PGPASSWORD: ci_only_password
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Initialize demo
+        run: psql -X -v ON_ERROR_STOP=1 -v n=1000 -f sql/init.sql
+      - name: Integrity and trigger checks
+        run: psql -X -v ON_ERROR_STOP=1 -f tests/smoke.sql
+      - name: Execute reports
+        run: psql -X -v ON_ERROR_STOP=1 -f sql/06_reports.sql
+      - name: Compare query plans
+        run: psql -X -v ON_ERROR_STOP=1 -f benchmark/run.sql
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install web dependencies
+        run: python -m pip install -r web/requirements.txt httpx==0.28.1
+      - name: Verify API and live SQL queries
+        env:
+          RUN_LIVE_DB_TESTS: '1'
+          PGPORT: '5432'
+        run: python -m unittest discover -s web/tests -v
