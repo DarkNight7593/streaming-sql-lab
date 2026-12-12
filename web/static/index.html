@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Streaming SQL Lab</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script><script src="schema.js" defer></script></head>
+<body>
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><strong>Streaming SQL Lab</strong><small>UTEC · Base de Datos</small></div></div><div id="connection" class="status" role="status">Conectando…</div></header>
+<main>
+  <nav class="studio-nav" aria-label="Secciones del laboratorio"><button data-section="queries" aria-pressed="true">Consultas SQL</button><button data-section="diagram" aria-pressed="false">Modelo ER</button><button data-section="tables" aria-pressed="false">Tablas</button><button data-section="views" aria-pressed="false">Vistas</button><button data-section="triggers" aria-pressed="false">Triggers y funciones</button><button data-section="indexes" aria-pressed="false">Índices</button><button data-section="scripts" aria-pressed="false">Scripts SQL</button></nav>
+  <div id="query-page">
+  <section class="intro"><div><h1>Consultas de streaming</h1><p>Explora las reproducciones y descargas del catálogo y compara los planes de ejecución.</p></div><a class="link" href="/docs" target="_blank" rel="noopener">API / Swagger ↗</a></section>
+  <section class="metrics" aria-label="Volumen de datos"><div><small>Usuarios</small><strong id="usuarios">—</strong></div><div><small>Canciones</small><strong id="canciones">—</strong></div><div><small>Interacciones</small><strong id="interacciones">—</strong></div><div><small>Motor</small><strong class="engine">PostgreSQL 16</strong></div></section>
+  <div class="workspace"><aside><h2 id="catalog-heading">Consultas disponibles</h2><select id="query-select" aria-labelledby="catalog-heading" disabled></select><nav id="catalog" aria-label="Consultas SQL"></nav></aside>
+  <section class="panel"><div class="panel-head"><div><span class="eyebrow" id="tag">SQL</span><h2 id="query-title">Selecciona una consulta</h2><p id="description" class="muted"></p></div></div>
+    <div class="editor-header"><span>SQL · solo lectura</span><button class="plain" id="copy">Copiar SQL</button></div><pre id="sql" tabindex="0"></pre>
+    <div class="actions"><button class="primary" id="run">▶ Ejecutar consulta</button><button id="explain">EXPLAIN ANALYZE</button><span class="muted" id="execution" aria-live="polite"></span></div>
+    <div class="results-head"><h3 id="result-title">Resultados</h3><button id="csv" disabled>Descargar CSV</button></div><div id="message" class="message" aria-live="polite">Ejecuta una consulta para visualizar sus resultados.</div><div id="results" class="results" tabindex="0"></div>
+  </section></div>
+  </div>
+  <section id="schema-page" hidden>
+    <section class="intro"><div><h1 id="schema-heading">Explorador del esquema</h1><p id="schema-description"></p></div><a class="link" href="/docs" target="_blank" rel="noopener">API / Swagger ↗</a></section>
+    <section class="schema-metrics" id="schema-metrics" aria-label="Objetos del esquema"></section>
+    <div class="schema-notice">Las definiciones proceden de los scripts SQL. Las muestras se consultan en la base de datos de la demo.</div>
+    <div id="schema-error" class="message error" role="status"></div>
+    <section class="panel" id="diagram-panel" hidden><div class="diagram-toolbar"><div><h2>Relaciones del esquema streaming</h2><p>Las flechas van de la clave referenciada a la clave foránea. El diagrama muestra PK y FK.</p></div><div class="actions"><button id="zoom-out" aria-label="Reducir diagrama">−</button><button id="zoom-reset">Ajustar</button><button id="zoom-in" aria-label="Ampliar diagrama">+</button><a class="link" href="/schema.svg" target="_blank" rel="noopener">Abrir SVG ↗</a></div></div><div class="diagram-scroll" tabindex="0"><img id="diagram-image" src="/schema.svg" alt="Diagrama relacional de las 19 tablas del esquema streaming"></div></section>
+    <div class="workspace" id="object-workspace" hidden><aside><h2 id="object-heading">Objetos</h2><label for="object-search" class="muted">Buscar por nombre o descripción</label><input id="object-search" type="search" placeholder="Ej. cancion" autocomplete="off"><nav id="object-list" aria-label="Objetos SQL"></nav></aside><section class="panel" id="object-detail" aria-live="polite"></section></div>
+  </section>
+  <footer>Datos sintéticos · Demo del proyecto de Base de Datos, UTEC 2024.</footer>
+</main></body></html>
